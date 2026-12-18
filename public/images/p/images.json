@@ -1,0 +1,468 @@
+{
+ "product-kiwii": {
+  "width": 1230,
+  "height": 1440,
+  "widths": [
+   480,
+   768,
+   1024,
+   1230
+  ],
+  "by_format": {
+   "avif": [
+    480,
+    768,
+    1024,
+    1230
+   ],
+   "webp": [
+    480,
+    768,
+    1024,
+    1230
+   ]
+  },
+  "alt": "Kiwii Menu's phone menu for a demo café, Café Mirela: coffee and drinks with prices, under a small header.",
+  "focal_point": {
+   "x": 0.5,
+   "y": 0.3
+  }
+ },
+ "product-leakscan": {
+  "width": 1784,
+  "height": 1266,
+  "widths": [
+   480,
+   768,
+   1024,
+   1440,
+   1784
+  ],
+  "by_format": {
+   "avif": [
+    480,
+    768,
+    1024,
+    1440,
+    1784
+   ],
+   "webp": [
+    480,
+    768,
+    1024,
+    1440,
+    1784
+   ]
+  },
+  "alt": "LeakScan's sample report: a score of 49 out of 100 and a list of findings sorted by severity.",
+  "focal_point": {
+   "x": 0.5,
+   "y": 0.2
+  }
+ },
+ "product-arrows": {
+  "width": 1600,
+  "height": 894,
+  "widths": [
+   480,
+   768,
+   1024,
+   1440,
+   1600
+  ],
+  "by_format": {
+   "avif": [
+    480,
+    768,
+    1024,
+    1440,
+    1600
+   ],
+   "webp": [
+    480,
+    768,
+    1024,
+    1440,
+    1600
+   ]
+  },
+  "alt": "A swarm of small sketched arrows sweeping into one big blue arrow.",
+  "focal_point": {
+   "x": 0.6,
+   "y": 0.5
+  }
+ },
+ "product-block-destroy": {
+  "width": 1200,
+  "height": 896,
+  "widths": [
+   480,
+   768,
+   1024,
+   1200
+  ],
+  "by_format": {
+   "avif": [
+    480,
+    768,
+    1024,
+    1200
+   ],
+   "webp": [
+    480,
+    768,
+    1024,
+    1200
+   ]
+  },
+  "alt": "Wooden rails of beads, one row glowing orange as it clears.",
+  "focal_point": {
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "product-geo-guesser": {
+  "width": 1200,
+  "height": 896,
+  "widths": [
+   480,
+   768,
+   1024,
+   1200
+  ],
+  "by_format": {
+   "avif": [
+    480,
+    768,
+    1024,
+    1200
+   ],
+   "webp": [
+    480,
+    768,
+    1024,
+    1200
+   ]
+  },
+  "alt": "A sketched globe with a dashed route ending at a green map pin.",
+  "focal_point": {
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "product-fjale": {
+  "width": 1200,
+  "height": 670,
+  "widths": [
+   480,
+   768,
+   1024,
+   1200
+  ],
+  "by_format": {
+   "avif": [
+    480,
+    768,
+    1024,
+    1200
+   ],
+   "webp": [
+    480,
+    768,
+    1024,
+    1200
+   ]
+  },
+  "alt": "Letter tiles spelling FJALË, with the line “Pesë shkronja. Të 36-at vlejnë.”",
+  "focal_point": {
+   "x": 0.4,
+   "y": 0.5
+  }
+ },
+ "photo-hero": {
+  "width": 2720,
+  "height": 1530,
+  "widths": [
+   480,
+   768,
+   1024,
+   1440,
+   1920,
+   2560,
+   2720
+  ],
+  "by_format": {
+   "avif": [
+    480,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    2720
+   ],
+   "webp": [
+    480,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    2720
+   ]
+  },
+  "alt": "Overhead still life on magenta paper in hard sunlight: a closed laptop, a brass desk globe, an espresso, a clear table stand, a flock of white paper planes led by one blue plane, and a pile of wooden blocks and tiles.",
+  "focal_point": {
+   "x": 0.55,
+   "y": 0.5
+  }
+ },
+ "photo-kiwii": {
+  "width": 3291,
+  "height": 4096,
+  "widths": [
+   480,
+   768,
+   1024,
+   1440,
+   1920,
+   2560,
+   3291
+  ],
+  "by_format": {
+   "avif": [
+    480,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3291
+   ],
+   "webp": [
+    480,
+    768,
+    1024,
+    1440,
+    1920,
+    2560
+   ]
+  },
+  "alt": "",
+  "focal_point": {
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "photo-leakscan": {
+  "width": 3291,
+  "height": 4096,
+  "widths": [
+   480,
+   768,
+   1024,
+   1440,
+   1920,
+   2560,
+   3291
+  ],
+  "by_format": {
+   "avif": [
+    480,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3291
+   ],
+   "webp": [
+    480,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3291
+   ]
+  },
+  "alt": "Hands typing on a laptop at a dark desk late at night, lit by a single brass lamp.",
+  "focal_point": {
+   "x": 0.6,
+   "y": 0.6
+  }
+ },
+ "photo-arrows": {
+  "width": 3291,
+  "height": 4096,
+  "widths": [
+   480,
+   768,
+   1024,
+   1440,
+   1920,
+   2560,
+   3291
+  ],
+  "by_format": {
+   "avif": [
+    480,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3291
+   ],
+   "webp": [
+    480,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3291
+   ]
+  },
+  "alt": "A flock of white paper planes sweeping up a sunlit white wall, led by one blue plane.",
+  "focal_point": {
+   "x": 0.6,
+   "y": 0.4
+  }
+ },
+ "photo-block-destroy": {
+  "width": 3291,
+  "height": 4096,
+  "widths": [
+   480,
+   768,
+   1024,
+   1440,
+   1920,
+   2560,
+   3291
+  ],
+  "by_format": {
+   "avif": [
+    480,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3291
+   ],
+   "webp": [
+    480,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3291
+   ]
+  },
+  "alt": "A hand placing a wooden block on top of a stack against an orange backdrop in hard sunlight.",
+  "focal_point": {
+   "x": 0.5,
+   "y": 0.45
+  }
+ },
+ "photo-geo-guesser": {
+  "width": 3291,
+  "height": 4096,
+  "widths": [
+   480,
+   768,
+   1024,
+   1440,
+   1920,
+   2560
+  ],
+  "by_format": {
+   "avif": [
+    480,
+    768,
+    1024,
+    1440,
+    1920,
+    2560
+   ],
+   "webp": [
+    480,
+    768,
+    1024,
+    1440
+   ]
+  },
+  "alt": "A traveller at a mountain viewpoint at sunrise, looking over a misty river valley.",
+  "focal_point": {
+   "x": 0.5,
+   "y": 0.55
+  }
+ },
+ "photo-fjale": {
+  "width": 3291,
+  "height": 4096,
+  "widths": [
+   480,
+   768,
+   1024,
+   1440,
+   1920,
+   2560
+  ],
+  "by_format": {
+   "avif": [
+    480,
+    768,
+    1024,
+    1440,
+    1920,
+    2560
+   ],
+   "webp": [
+    480,
+    768,
+    1024,
+    1440
+   ]
+  },
+  "alt": "Blank wooden letter tiles scattered on red felt beside a Turkish coffee on a brass tray.",
+  "focal_point": {
+   "x": 0.5,
+   "y": 0.55
+  }
+ },
+ "photo-studio": {
+  "width": 1817,
+  "height": 2272,
+  "widths": [
+   480,
+   768,
+   1024,
+   1440,
+   1817
+  ],
+  "by_format": {
+   "avif": [
+    480,
+    768,
+    1024,
+    1440,
+    1817
+   ],
+   "webp": [
+    480,
+    768,
+    1024,
+    1440
+   ]
+  },
+  "alt": "Overhead of hands sketching phone-screen wireframes in a notebook on blue paper, with pencils, sticky notes, a coffee and a phone.",
+  "focal_point": {
+   "x": 0.6,
+   "y": 0.55
+  }
+ }
+}

@@ -1,7 +1,7 @@
 // Page <head> data, shared by the React pages (client-side navigation) and the
-// build step that writes one static HTML file per route (scripts/seo-pages.ts),
+// prerender step that writes one static HTML file per route (src/entry-server.tsx),
 // so what a crawler reads and what a visitor's tab shows never drift apart.
-// Pure data: no React, no DOM, so the Vite config can import it.
+// Pure data: no React, no DOM.
 import { siteConfig } from './config';
 import type { AppLegal } from './legal/content';
 

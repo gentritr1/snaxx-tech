@@ -1,184 +1,115 @@
-import { Link, useParams } from 'react-router';
-import { ArrowUpRight, Mail } from 'lucide-react';
-import { getAppLegal, KIND_TITLES, type LegalKind } from '@/legal/content';
-import { LegalLayout } from '@/components/LegalLayout';
-import { usePageMeta } from '@/hooks/usePageMeta';
+import { useParams } from 'react-router';
+import { Shell } from '@/components/Shell';
+import { copy } from '@/content/copy';
+import { getAppLegal, KIND_TITLES, legalKindsFor, type LegalKind } from '@/legal/content';
+import { usePageMeta } from '@/lib/meta';
 import { legalMeta, NOT_FOUND_META } from '@/seo';
+import NotFound from './NotFound';
 
-interface LegalPageProps {
-  kind: LegalKind;
-}
-
-export default function LegalPage({ kind }: LegalPageProps) {
+export default function LegalPage({ kind }: { kind: LegalKind }) {
   const { appSlug } = useParams<{ appSlug: string }>();
   const found = getAppLegal(appSlug);
   // An app without a support document has no support page.
   const app = kind === 'support' && !found?.support ? undefined : found;
-
-  const docTitle = KIND_TITLES[kind];
-
   usePageMeta(app ? legalMeta(app, kind) : NOT_FOUND_META);
+  if (!app) return <NotFound />;
 
-  if (!app) {
-    return (
-      <div className="page-enter min-h-svh bg-paper flex flex-col items-center justify-center px-6 text-center">
-        <p className="label text-ink-soft">404</p>
-        <h1 className="mt-4 font-display type-headline text-ink">
-          We couldn't find that page.
-        </h1>
-        <p className="mt-4 text-ink-soft max-w-md">
-          The legal document you're looking for doesn't exist. Try one of our apps' policy pages
-          instead.
-        </p>
-        <Link
-          to="/"
-          className="pressable mt-8 inline-flex min-h-11 items-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-cocoa focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F6BFF] focus-visible:ring-offset-2"
-        >
-          Back to Snaxx Tech
-        </Link>
-      </div>
-    );
-  }
-
-  const sections =
-    kind === 'privacy' ? app.privacy : kind === 'terms' ? app.terms : (app.support ?? []);
-
+  const sections = kind === 'privacy' ? app.privacy : kind === 'terms' ? app.terms : (app.support ?? []);
   // Privacy questions and support requests go to different inboxes.
-  const cardEmail =
+  const email =
     kind === 'privacy'
       ? (app.privacyEmail ?? app.contactEmail)
       : kind === 'support'
         ? (app.supportEmail ?? app.contactEmail)
         : app.contactEmail;
+  const title = `${app.appName} ${KIND_TITLES[kind]}`;
 
   return (
-    <div className="page-enter">
-      <LegalLayout app={app} kind={kind}>
-        <div className="grid min-w-0 grid-cols-1 gap-12 lg:grid-cols-12">
-        {/* Table of contents */}
-        <aside className="hidden lg:block lg:col-span-3" aria-label={`${docTitle} contents`}>
-          <div className="sticky top-28">
-            <p className="mb-4 label text-ink-soft">
-              On this page
-            </p>
-            <nav className="space-y-1 border-l border-ink/10">
-              {sections.map((section) => (
-                <a
-                  key={section.id}
-                  href={`#${section.id}`}
-                  className="block py-1.5 pl-4 -ml-px border-l-2 border-transparent text-sm text-ink-soft hover:text-ink hover:border-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F6BFF] focus-visible:ring-offset-2"
-                >
-                  {section.title}
+    <Shell className="legal">
+      <header className="legal__hero legal__hero--doc">
+        <p className="label">
+          <a className="link" href="/legal">
+            {copy.legal.back}
+          </a>
+        </p>
+        <h1 className="d legal__title legal__title--doc">{title}</h1>
+        <p className="legal__summary">
+          {app.summary}
+          <span className="legal__updated">
+            {copy.legal.updated}: {app.lastUpdated ?? app.effectiveDate}
+          </span>
+        </p>
+        <nav className="legal__tabs" aria-label={`${app.appName} documents`}>
+          <ul>
+            {legalKindsFor(app).map((k) => (
+              <li key={k}>
+                <a className="pill pill--sm" href={`/${app.slug}/${k}`} aria-current={k === kind ? 'page' : undefined}>
+                  {KIND_TITLES[k]}
                 </a>
-              ))}
-            </nav>
-          </div>
-        </aside>
-
-        <details className="min-w-0 rounded-xl border border-ink/10 bg-paper-deep/70 p-4 lg:hidden">
-          <summary className="cursor-pointer text-sm font-medium text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F6BFF] focus-visible:ring-offset-2">
-            On this page
-          </summary>
-          <nav className="mt-3 grid gap-1" aria-label={`${docTitle} contents`}>
-            {sections.map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                className="flex min-h-11 items-center rounded-md px-2 text-sm text-ink hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F6BFF]"
-              >
-                {section.title}
-              </a>
+              </li>
             ))}
+          </ul>
+        </nav>
+      </header>
+
+      <div className="doc">
+        <details className="doc__toc doc__toc--mobile">
+          <summary>{copy.legal.onThisPage}</summary>
+          <nav aria-label={`${KIND_TITLES[kind]} contents`}>
+            <ul>
+              {sections.map((s) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`}>{s.title}</a>
+                </li>
+              ))}
+            </ul>
           </nav>
         </details>
-
-        {/* Document content */}
-        <article className="min-w-0 max-w-[70ch] break-words lg:col-span-8 lg:col-start-5">
-          {sections.map((section) => (
-            <section key={section.id} id={section.id} className="scroll-mt-28 mb-12 last:mb-0">
-              <h2 className="font-display text-xl lg:text-2xl font-medium text-ink tracking-tight">
-                {section.title}
-              </h2>
-              {section.paragraphs?.map((paragraph, i) => (
-                <p key={i} className="mt-4 text-base text-ink leading-relaxed">
-                  {paragraph}
-                </p>
-              ))}
-              {section.list && (
-                <ul className="mt-4 space-y-3">
-                  {section.list.map((item, i) => (
-                    <li key={i} className="flex gap-3 text-base text-ink leading-relaxed">
-                      <span
-                        className="mt-[0.65rem] w-1.5 h-1.5 rounded-full flex-shrink-0"
-                        style={{ backgroundColor: app.accent }}
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
+        <aside className="doc__toc doc__toc--side" aria-label={`${KIND_TITLES[kind]} contents`}>
+          <p className="label">{copy.legal.onThisPage}</p>
+          <ul>
+            {sections.map((s) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`}>{s.title}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+        <article className="doc__body">
+          {sections.map((s) => (
+            <section key={s.id} id={s.id} className="doc__section">
+              <h2>{s.title}</h2>
+              {s.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
+              {s.list && (
+                <ul className="doc__list">
+                  {s.list.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              )}
+              {s.links && (
+                <ul className="doc__links">
+                  {s.links.map((l) => (
+                    <li key={l.href}>
+                      <a href={l.href} target="_blank" rel="noopener noreferrer">
+                        {l.label}
+                        <span aria-hidden="true"> ↗</span>
+                      </a>
+                      <span>{l.description}</span>
                     </li>
                   ))}
                 </ul>
               )}
-              {section.links && (
-                <div className="mt-5 divide-y divide-ink/10 border-y border-ink/10">
-                  {section.links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex min-h-16 items-center justify-between gap-4 py-3 text-ink hover:text-[#2F6BFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F6BFF] focus-visible:ring-offset-2"
-                    >
-                      <span>
-                        <span className="block text-sm font-medium">{link.label}</span>
-                        <span className="mt-0.5 block text-sm leading-relaxed text-ink-soft">
-                          {link.description}
-                        </span>
-                      </span>
-                      <ArrowUpRight
-                        className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  ))}
-                </div>
-              )}
             </section>
           ))}
-
-          {/* Contact card */}
-          <div
-            className="mt-16 rounded-xl border border-ink/10 bg-paper-deep/70 p-6 lg:p-8"
-          >
-            <div className="flex items-center gap-3">
-              <span
-                className="h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: app.accent }}
-                aria-hidden="true"
-              />
-              <h3 className="font-display text-lg font-medium text-ink">
-                {kind === 'support' ? 'Still stuck?' : 'Questions about this document?'}
-              </h3>
-            </div>
-            <p className="mt-2 text-sm text-ink-soft leading-relaxed">
-              We're a small studio and we read every message. Email us and we'll get back to you{' '}
-              {kind === 'support'
-                ? (app.supportResponseTime ?? 'within a few business days')
-                : 'within a few business days'}
-              .
-              {kind === 'support' &&
-                " Please don't include passwords or payment details — we'll never ask for them."}
-            </p>
-            <a
-              href={`mailto:${cardEmail}`}
-              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-ink hover:text-[#2F6BFF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F6BFF] focus-visible:ring-offset-2"
-            >
-              <Mail className="w-4 h-4" aria-hidden="true" />
-              <span>{cardEmail}</span>
+          <aside className="doc__contact">
+            <p className="doc__contact-q">{copy.legal.questions}</p>
+            <a className="btn" href={`mailto:${email}`}>
+              {email}
             </a>
-          </div>
+          </aside>
         </article>
       </div>
-      </LegalLayout>
-    </div>
+    </Shell>
   );
 }

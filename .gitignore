@@ -1,4 +1,5 @@
 node_modules
 dist
+dist-server
 .claude/settings.local.json
 .taste-skill/
